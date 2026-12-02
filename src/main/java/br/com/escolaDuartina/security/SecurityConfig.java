@@ -57,6 +57,8 @@ public class SecurityConfig {
 				.authorizeHttpRequests(authz -> authz
 		                .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 		                .requestMatchers("/autentica/**").permitAll()
+		                .requestMatchers(HttpMethod.GET, "/atualizacoes").hasAuthority("ADMIN")
+		                .requestMatchers(HttpMethod.POST, "/atualizacoes/atualizar", "/atualizacoes/atualizar/**").hasAuthority("ADMIN")
 		                .requestMatchers(HttpMethod.GET, "/logs").permitAll()
 		                .requestMatchers(HttpMethod.POST, "/logs", "/logs/**").denyAll()
 		                .requestMatchers(HttpMethod.PUT, "/logs", "/logs/**").denyAll()
